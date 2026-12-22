@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: write
-  workflows: write
 
 concurrency:
   group: sync-upstream
@@ -39,7 +38,7 @@ jobs:
       - name: Merge upstream main into fork main
         run: git merge --no-edit upstream/main
 
-      - name: Push main and tags to fork
-        run: |
-          git push origin main
-          git push origin --tags
+      - name: Push main to fork
+        run: git push origin main
+        # 说明：Actions 令牌不具备 workflow 写权限，含工作流文件的上游标签不在此自动推送；
+        # 新发布标签可在本地用登录令牌手动补齐（git push origin <tag>）。
