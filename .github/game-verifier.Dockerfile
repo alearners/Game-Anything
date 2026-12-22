@@ -19,6 +19,7 @@ COPY harness/feedback/ ./harness/feedback/
 COPY harness/reuse/ ./harness/reuse/
 COPY harness/evaluation/ ./harness/evaluation/
 COPY gamehub/ ./gamehub/
+COPY integrations/ ./integrations/
 COPY .github/verify-games.mjs ./.github/verify-games.mjs
 COPY .github/reviewed-policies.json ./.github/reviewed-policies.json
 COPY .github/check-verifier-environment.mjs ./.github/check-verifier-environment.mjs

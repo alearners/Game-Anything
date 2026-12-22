@@ -106,6 +106,7 @@ jobs:
             harness/tools
             modes
             gamehub
+            integrations
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
@@ -123,6 +124,7 @@ jobs:
           cp -R harness/py harness/core harness/tools harness/evaluation harness/feedback harness/reuse harness/agent-api "$RUNNER_TEMP/ga-build/harness/"
           cp -R modes "$RUNNER_TEMP/ga-build/"
           cp -R gamehub "$RUNNER_TEMP/ga-build/"
+          cp -R integrations "$RUNNER_TEMP/ga-build/"
           cp -R package.json npm-shrinkwrap.json .github "$RUNNER_TEMP/ga-build/"
           docker build --platform linux/amd64 --tag ga-game-verifier \
             --file .github/game-verifier.Dockerfile "$RUNNER_TEMP/ga-build"
