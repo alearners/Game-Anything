@@ -1,0 +1,44 @@
+# 自动跟随上游更新：每周一把 HKUDS/Game-Anything 的 main 合并到本 Fork。
+# 若上游与本 Fork 存在冲突，合并步骤会失败（工作流标红），
+# 此时需在本地按同步说明中的“手动同步”步骤处理。
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: '0 0 * * 1'    # 每周一 00:00 UTC（北京时间周一 08:00）
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Add upstream remote
+        run: git remote add upstream https://github.com/HKUDS/Game-Anything.git
+
+      - name: Fetch upstream main and tags
+        run: git fetch upstream main --tags
+
+      - name: Merge upstream main into fork main
+        run: git merge --no-edit upstream/main
+
+      - name: Push main and tags to fork
+        run: |
+          git push origin main
+          git push origin --tags
